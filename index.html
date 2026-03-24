@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tank 1990 — Battle City</title>
+    <meta name="description" content="Play Battle City Tank 1990 in your browser. Classic NES tank game rebuilt with modern web technology.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="game-wrapper">
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- HUD Panel (right side) -->
+        <div id="hud-panel">
+            <div id="hud-enemies" class="hud-section">
+                <div class="hud-label">ENEMIES</div>
+                <div id="hud-enemy-icons"></div>
+            </div>
+            <div class="hud-divider"></div>
+            <div id="hud-info" class="hud-section">
+                <div class="hud-item">
+                    <span class="hud-label">IP</span>
+                    <span id="hud-lives" class="hud-value">3</span>
+                </div>
+                <div class="hud-item">
+                    <span class="hud-label">STAGE</span>
+                    <span id="hud-stage" class="hud-value">1</span>
+                </div>
+            </div>
+            <div class="hud-divider"></div>
+            <div id="hud-score" class="hud-section">
+                <div class="hud-label">SCORE</div>
+                <div id="hud-score-value" class="hud-value hud-score-big">0</div>
+            </div>
+        </div>
+
+        <!-- Start Menu Overlay -->
+        <div id="menu-overlay" class="overlay">
+            <div class="overlay-content">
+                <div class="title-art">
+                    <div class="title-tank"></div>
+                    <h1>BATTLE<br>CITY</h1>
+                    <div class="title-year">1990</div>
+                </div>
+                <div class="menu-options">
+                    <div id="menu-start" class="menu-item selected" tabindex="0">
+                        <span class="menu-arrow">►</span> 1 PLAYER
+                    </div>
+                </div>
+                <div class="menu-footer">
+                    <p>WASD / Arrows — Move</p>
+                    <p>Space — Fire</p>
+                    <p>P / Esc — Pause</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pause Overlay -->
+        <div id="pause-overlay" class="overlay hidden">
+            <div class="overlay-content">
+                <h2 class="blink">PAUSE</h2>
+            </div>
+        </div>
+
+        <!-- Game Over Overlay -->
+        <div id="gameover-overlay" class="overlay hidden">
+            <div class="overlay-content">
+                <h2 class="gameover-title">GAME<br>OVER</h2>
+                <div id="gameover-stats">
+                    <p>SCORE: <span id="final-score">0</span></p>
+                    <p>STAGE: <span id="final-stage">1</span></p>
+                </div>
+                <div id="gameover-restart" class="menu-item selected" tabindex="0">
+                    <span class="menu-arrow">►</span> PLAY AGAIN
+                </div>
+            </div>
+        </div>
+
+        <!-- Stage Clear Overlay -->
+        <div id="stageclear-overlay" class="overlay hidden">
+            <div class="overlay-content">
+                <h2>STAGE<br>CLEAR!</h2>
+                <div id="stageclear-stats">
+                    <p>SCORE: <span id="clear-score">0</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
